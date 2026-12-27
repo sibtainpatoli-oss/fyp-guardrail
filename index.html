@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS Department — Student Query Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <header class="card-header">
+        <h1>Submit a Course Query</h1>
+        <p class="subtitle">Select your semester and course below to record your query.</p>
+      </header>
+
+      <form id="queryForm" novalidate>
+        <!-- Student ID -->
+        <div class="form-group">
+          <label for="studentId">Student ID</label>
+          <input
+            type="text"
+            id="studentId"
+            name="studentId"
+            inputmode="numeric"
+            placeholder="e.g. 12345 or 123456"
+            maxlength="6"
+            autocomplete="off"
+            required
+          />
+          <small class="error-text" id="studentIdError"></small>
+        </div>
+
+        <!-- Semester -->
+        <div class="form-group">
+          <label for="semester">Semester</label>
+          <select id="semester" name="semester" required>
+            <option value="">Select your semester</option>
+            <option value="Semester 1">Semester 1</option>
+            <option value="Semester 2">Semester 2</option>
+            <option value="Semester 3">Semester 3</option>
+            <option value="Semester 4">Semester 4</option>
+            <option value="Semester 5">Semester 5</option>
+            <option value="Semester 6">Semester 6</option>
+            <option value="Semester 7">Semester 7</option>
+            <option value="Semester 8">Semester 8</option>
+            <option value="Semester 8">Semester 9</option>
+            <option value="Semester 8">Semester 10</option>
+            <option value="Semester 8">Semester 11</option>
+            <option value="Semester 8">Semester 12</option>
+            <option value="Semester 8">Semester 13</option>
+            <option value="Semester 8">Semester 14</option>
+          </select>
+          <small class="error-text" id="semesterError"></small>
+        </div>
+
+        <!-- Searchable Course Dropdown -->
+        <div class="form-group">
+          <label for="courseSearch">Course</label>
+          <div class="combobox" id="courseCombobox">
+            <input
+              type="text"
+              id="courseSearch"
+              placeholder="Search or select from 112 courses..."
+              autocomplete="off"
+              required
+            />
+            <input type="hidden" id="selectedCourse" name="course" />
+            <ul class="dropdown-list" id="courseDropdown" role="listbox"></ul>
+          </div>
+          <small class="error-text" id="courseError"></small>
+        </div>
+
+        <!-- Query -->
+        <div class="form-group">
+          <label for="queryText">Your Query</label>
+          <textarea
+            id="queryText"
+            name="query"
+            rows="4"
+            placeholder="You can Write your question or query in English,Urdu or Mix..."
+            required
+          ></textarea>
+          <small class="error-text" id="queryError"></small>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary">
+          Submit Query
+        </button>
+        <p class="form-error" id="formError"></p>
+      </form>
+
+      <!-- Thank You Screen -->
+      <section id="thankYouScreen" class="thank-you hidden">
+        <div class="check-icon">&#10003;</div>
+        <h2>Thank You!</h2>
+        <p>Your query has been submitted successfully.</p>
+        <button type="button" id="submitAnotherBtn" class="btn-secondary">
+          Submit Another Query
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
